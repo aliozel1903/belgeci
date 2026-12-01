@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gizlilik ve Kullanım Koşulları · Belgeci</title>
+<meta name="description" content="Belgeci gizlilik politikası ve kullanım koşulları.">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/app.css">
+<script>
+  // Tema, ana sayfadaki seçimle aynı olsun (ilk boyamadan önce)
+  try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch { /* yok say */ }
+</script>
+<style>
+  .legal { max-width: 760px; }
+  .legal-head { display: grid; gap: 10px; margin-bottom: 10px; }
+  .legal-head h1 { font-size: 28px; letter-spacing: -.02em; line-height: 1.2; }
+  .legal-head p { color: var(--muted); text-wrap: pretty; }
+  .legal-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 4px; }
+  .legal-nav a { font-size: 13.5px; padding: 5px 12px; border-radius: 99px; background: var(--surface-2); color: var(--ink); }
+  .legal-nav a:hover { background: var(--line); }
+  .legal section { margin-top: 26px; padding: 20px 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; scroll-margin-top: 16px; }
+  .legal h2 { font-size: 20px; letter-spacing: -.01em; margin-bottom: 4px; }
+  .legal h3 { font-size: 15px; margin: 18px 0 6px; }
+  .legal p, .legal li { color: var(--ink); line-height: 1.6; text-wrap: pretty; }
+  .legal p + p { margin-top: 8px; }
+  .legal ul { margin: 6px 0 0 20px; display: grid; gap: 4px; }
+  .legal a { text-decoration: underline; text-underline-offset: 2px; }
+  .legal .upd { color: var(--muted); font-size: 13px; }
+  @media (max-width: 600px) {
+    .legal-head h1 { font-size: 23px; }
+    .legal section { padding: 16px; }
+    .top .pill { display: none; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./"><span class="brand-mark"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span></span><span>Belgeci</span></a>
+  <div class="top-right">
+    <button class="icon-btn lang" id="lang" type="button"></button>
+    <button class="icon-btn" id="theme" type="button"></button>
+  </div>
+</header>
+<main class="legal" id="main"></main>
+<script>
+(() => {
+  let lang = 'tr';
+  try { lang = localStorage.getItem('lang') || ((navigator.language || 'tr').startsWith('tr') ? 'tr' : 'en'); } catch { /* yok say */ }
+
+  const root = document.documentElement;
+  let theme = null;
+  try { theme = localStorage.getItem('theme'); } catch { /* yok say */ }
+  const isDark = () => (theme ? theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches);
+  const SUN = '<path d="M12 4V2M12 22v-2M4.9 4.9 3.5 3.5M20.5 20.5l-1.4-1.4M4 12H2M22 12h-2M4.9 19.1l-1.4 1.4M20.5 3.5l-1.4 1.4"/><circle cx="12" cy="12" r="4"/>';
+  const MOON = '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';
+  const svg = (p) => `<span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg></span>`;
+  // Adres sayfada ve kaynakta düz yazılmaz; tıklanınca birleştirilir (spam botlarına karşı).
+  const MAIL = '<a href="#" data-mail>';
+
+  const C = {
+    tr: {
+      title: 'Gizlilik ve Kullanım Koşulları',
+      intro: 'Kısaca: Belgeci hesap istemez, çerez kullanmaz, seni takip etmez ve dosyaların cihazından çıkmaz.',
+      upd: 'Son güncelleme: 2 Aralık 2026',
+      back: 'Tüm araçlar', navP: 'Gizlilik Politikası', navT: 'Kullanım Koşulları',
+      privacy: `
+        <h2>Gizlilik Politikası</h2>
+        <h3>Dosyaların</h3>
+        <p>Belgeci'deki bütün işlemler (birleştirme, bölme, dönüştürme, sıkıştırma, şifreleme vb.) senin tarayıcında, kendi cihazında yapılır. Dosyaların hiçbir sunucuya yüklenmez; biz onları göremeyiz, saklamayız, kopyalamayız. Sekmeyi kapattığında tarayıcı belleğinden silinirler.</p>
+        <h3>Tek istisna: OCR (Metin Tanıma)</h3>
+        <p>Metin Tanıma aracını ilk kullandığında tarayıcın, tanıma motorunu (tesseract.js) ve dil verisini jsDelivr içerik dağıtım ağından indirir. Bu indirme sırasında jsDelivr, her web isteğinde olduğu gibi IP adresini görebilir. Dosyan bu sırada da gönderilmez; tanıma yine cihazında yapılır. OCR aracını kullanmazsan bu indirme hiç olmaz.</p>
+        <h3>Çerez, takip ve reklam</h3>
+        <p>Çerez kullanılmaz. Google Analytics gibi analiz araçları, reklam ya da takip kodu yoktur. Hesap açılmaz; adın, e-posta adresin veya başka bir kişisel bilgin istenmez.</p>
+        <h3>Cihazında saklananlar</h3>
+        <ul>
+          <li>Tema (açık/koyu) ve dil (TR/EN) tercihin, tarayıcının yerel depolamasında (localStorage).</li>
+          <li>Sitenin internetsiz de açılabilmesi için sitenin kendi dosyaları, tarayıcı önbelleğinde.</li>
+        </ul>
+        <p>Bunlar cihazından çıkmaz. Tarayıcı ayarlarından bu sitenin verilerini silerek kaldırabilirsin.</p>
+        <h3>Barındırma</h3>
+        <p>Site Cloudflare üzerinde barındırılır. Sayfayı açtığında Cloudflare, her web sitesinde olduğu gibi IP adresi ve tarayıcı bilgisi gibi teknik bağlantı bilgilerini sayfayı sunmak ve siteyi saldırılara karşı korumak için işler. Biz bu bilgilerden yalnızca toplam istek sayısı gibi toplu istatistikleri görürüz; ziyaretçileri tek tek tanımlayan bir kayıt tutmayız. Ayrıntı için <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare gizlilik politikası</a>.</p>
+        <h3>Yerel sürüm</h3>
+        <p>Belgeci'yi kendi bilgisayarında çalıştırırsan (yerel sürüm), LibreOffice dönüşümleri için dosyalar yalnızca o bilgisayarda çalışan yerel sunucuya gönderilir; internete çıkmaz.</p>
+        <h3>İletişim</h3>
+        <p>Sorun ve sorularını ${MAIL}e-posta</a> ile iletebilirsin.</p>`,
+      terms: `
+        <h2>Kullanım Koşulları</h2>
+        <p>Belgeci'yi kullanarak aşağıdaki koşulları kabul etmiş sayılırsın.</p>
+        <h3>Hizmet</h3>
+        <p>Belgeci, ücretsiz ve açık kaynak (MIT lisanslı) bir PDF araç setidir. Hesap, ödeme veya kayıt gerektirmez.</p>
+        <h3>"Olduğu gibi" sunulur</h3>
+        <p>Yazılım hiçbir garanti olmadan, olduğu gibi sunulur. Dönüştürme ve düzenleme sonuçları hatalı, eksik ya da asıl belgeden farklı olabilir; karmaşık sayfa düzenleri birebir aktarılamayabilir. Önemli belgelerin yedeğini al ve çıktıyı kullanmadan önce mutlaka kontrol et.</p>
+        <h3>Sorumluluk sınırı</h3>
+        <p>Yürürlükteki hukukun izin verdiği ölçüde, Belgeci'nin kullanımından veya kullanılamamasından doğan veri kaybı, dosya bozulması, yanlış dönüştürme ya da başka herhangi bir doğrudan veya dolaylı zarardan sorumluluk kabul edilmez.</p>
+        <h3>Senin sorumlulukların</h3>
+        <ul>
+          <li>Yalnızca işleme hakkın olan belgeleri işle.</li>
+          <li>Başkalarının telif haklarını, gizliliğini veya kişisel verilerini ihlal edecek ya da hukuka aykırı amaçlarla kullanma.</li>
+          <li>Şifre kaldırma aracını yalnızca şifresini bildiğin ve açmaya yetkin olduğun belgeler için kullan; araç şifreyi bilmeden belge açmaz.</li>
+        </ul>
+        <h3>Bağımsızlık ve markalar</h3>
+        <p>Belgeci bağımsız bir projedir; herhangi bir kurum ya da şirketle bağlantısı yoktur. "Word", "PDF" gibi adlar yalnızca dosya biçimlerini belirtmek için kullanılır; ilgili markalar sahiplerine aittir.</p>
+        <h3>Açık kaynak bileşenler</h3>
+        <p>Belgeci'nin kaynak kodu MIT lisanslıdır. İçerdiği üçüncü taraf bileşenler kendi lisanslarına tabidir; listesi <a href="licenses.html">Açık kaynak lisansları</a> sayfasındadır.</p>
+        <h3>Değişiklikler</h3>
+        <p>Bu koşullar zaman zaman güncellenebilir. Güncel sürüm her zaman bu sayfadadır; tarih en üstte yazar.</p>
+        <h3>İletişim</h3>
+        <p>Sorun ve sorularını ${MAIL}e-posta</a> ile iletebilirsin.</p>`,
+    },
+    en: {
+      title: 'Privacy and Terms of Use',
+      intro: 'In short: Belgeci needs no account, uses no cookies, does not track you, and your files never leave your device.',
+      upd: 'Last updated: 2 December 2026',
+      back: 'All tools', navP: 'Privacy Policy', navT: 'Terms of Use',
+      privacy: `
+        <h2>Privacy Policy</h2>
+        <h3>Your files</h3>
+        <p>Every operation in Belgeci (merging, splitting, converting, compressing, encrypting, etc.) runs in your browser, on your own device. Your files are never uploaded to any server; we cannot see, store or copy them. They are cleared from browser memory when you close the tab.</p>
+        <h3>The one exception: OCR (text recognition)</h3>
+        <p>The first time you use the OCR tool, your browser downloads the recognition engine (tesseract.js) and language data from the jsDelivr content delivery network. As with any web request, jsDelivr can see your IP address during this download. Your file is not sent; recognition still happens on your device. If you never use OCR, this download never happens.</p>
+        <h3>Cookies, tracking and ads</h3>
+        <p>No cookies are used. There are no analytics tools such as Google Analytics, and no ads or tracking code. No account is created; we never ask for your name, email address or any other personal information.</p>
+        <h3>What is stored on your device</h3>
+        <ul>
+          <li>Your theme (light/dark) and language (TR/EN) choice, in the browser's local storage (localStorage).</li>
+          <li>The site's own files, in the browser cache, so it can open without an internet connection.</li>
+        </ul>
+        <p>These never leave your device. You can remove them by clearing this site's data in your browser settings.</p>
+        <h3>Hosting</h3>
+        <p>The site is hosted on Cloudflare. As with any website, when you open a page Cloudflare processes technical connection data such as your IP address and browser details to serve the page and protect the site from attacks. We only see aggregate statistics such as total request counts; we keep no records that identify individual visitors. See the <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare privacy policy</a> for details.</p>
+        <h3>Local version</h3>
+        <p>If you run Belgeci on your own computer (local version), files for LibreOffice conversions are sent only to the local server running on that computer; they do not go to the internet.</p>
+        <h3>Contact</h3>
+        <p>You can send problems and questions by ${MAIL}email</a>.</p>`,
+      terms: `
+        <h2>Terms of Use</h2>
+        <p>By using Belgeci you agree to the following terms.</p>
+        <h3>The service</h3>
+        <p>Belgeci is a free, open-source (MIT licensed) PDF toolkit. It requires no account, payment or registration.</p>
+        <h3>Provided "as is"</h3>
+        <p>The software is provided as is, without any warranty. Conversion and editing results may be wrong, incomplete or differ from the original document; complex layouts may not be carried over exactly. Keep backups of important documents and always check the output before using it.</p>
+        <h3>Limitation of liability</h3>
+        <p>To the extent permitted by applicable law, no liability is accepted for data loss, file corruption, incorrect conversion or any other direct or indirect damage arising from the use of, or inability to use, Belgeci.</p>
+        <h3>Your responsibilities</h3>
+        <ul>
+          <li>Only process documents you have the right to process.</li>
+          <li>Do not use it to infringe others' copyright, privacy or personal data, or for any unlawful purpose.</li>
+          <li>Use the remove-password tool only on documents whose password you know and that you are authorised to open; the tool cannot open a document without its password.</li>
+        </ul>
+        <h3>Independence and trademarks</h3>
+        <p>Belgeci is an independent project, not affiliated with any institution or company. Names such as "Word" and "PDF" are used only to describe file formats; the related trademarks belong to their owners.</p>
+        <h3>Open-source components</h3>
+        <p>Belgeci's source code is MIT licensed. The third-party components it includes are subject to their own licenses, listed on the <a href="licenses.html">Open-source licenses</a> page.</p>
+        <h3>Changes</h3>
+        <p>These terms may be updated from time to time. The current version is always on this page, with the date at the top.</p>
+        <h3>Contact</h3>
+        <p>You can send problems and questions by ${MAIL}email</a>.</p>`,
+    },
+  };
+
+  const main = document.getElementById('main');
+  function render() {
+    const c = C[lang];
+    root.lang = lang;
+    document.title = `${c.title} · Belgeci`;
+    document.getElementById('lang').textContent = lang === 'tr' ? 'EN' : 'TR';
+    document.getElementById('lang').title = lang === 'tr' ? 'Switch to English' : 'Türkçeye geç';
+    main.innerHTML = `
+      <div class="legal-head">
+        <a class="back" href="./">${svg('<path d="M15 5l-7 7 7 7"/>')}${c.back}</a>
+        <h1>${c.title}</h1>
+        <p>${c.intro}</p>
+        <p class="upd">${c.upd}</p>
+        <nav class="legal-nav"><a href="#gizlilik">${c.navP}</a><a href="#kosullar">${c.navT}</a></nav>
+      </div>
+      <section id="gizlilik">${c.privacy}</section>
+      <section id="kosullar">${c.terms}</section>`;
+    main.querySelectorAll('[data-mail]').forEach((a) => {
+      a.onclick = (e) => { e.preventDefault(); location.href = 'mailto:' + ['aliozel.dev', 'hello'].reverse().join('@'); };
+    });
+    const id = location.hash.slice(1);
+    if (id) document.getElementById(id)?.scrollIntoView();
+  }
+  function paintTheme() {
+    const b = document.getElementById('theme');
+    b.innerHTML = svg(isDark() ? SUN : MOON);
+    b.title = b.ariaLabel = lang === 'tr' ? 'Tema değiştir' : 'Toggle theme';
+  }
+  document.getElementById('theme').onclick = () => {
+    theme = isDark() ? 'light' : 'dark';
+    try { localStorage.setItem('theme', theme); } catch { /* yok say */ }
+    root.dataset.theme = theme;
+    paintTheme();
+  };
+  document.getElementById('lang').onclick = () => {
+    lang = lang === 'tr' ? 'en' : 'tr';
+    try { localStorage.setItem('lang', lang); } catch { /* yok say */ }
+    render(); paintTheme();
+  };
+  render(); paintTheme();
+})();
+</script>
+</body>
+</html>

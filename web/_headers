@@ -1,0 +1,21 @@
+# Cloudflare Pages yanıt başlıkları
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+
+/vendor/*
+  Cache-Control: public, max-age=86400
+
+/fonts/*
+  Cache-Control: public, max-age=604800
+
+/licenses.txt
+  Content-Type: text/plain; charset=utf-8
+
+/fonts/LICENSE-Liberation.txt
+  Content-Type: text/plain; charset=utf-8
+
+/vendor/pdfjs/standard_fonts/LICENSE_FOXIT
+  Content-Type: text/plain; charset=utf-8
